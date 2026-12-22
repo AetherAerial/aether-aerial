@@ -1250,6 +1250,24 @@
     }
     .footer-links a:hover { color: var(--gold); }
 
+    @media (max-width: 600px) {
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 20px;
+      }
+      .vob-banner {
+        padding: 24px 20px;
+        gap: 12px;
+      }
+      .vob-banner-text {
+        letter-spacing: 0.25em;
+      }
+      .footer-copy {
+        color: rgba(154,181,212,0.8);
+      }
+    }
+
     /* two-col layout helper */
     .two-col {
       display: grid;
@@ -2121,7 +2139,8 @@
       if (g) tile.dataset.group = g;
       if (item.dataset.type === 'video') {
         const vid = document.createElement('video');
-        vid.src = item.dataset.video || '';
+        vid.preload = 'auto';
+        vid.src = (item.dataset.video || '') + '#t=0.001';
         vid.muted = true; vid.playsInline = true;
         vid.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center;display:block;';
         const muteBtn = document.createElement('button');
@@ -2207,7 +2226,8 @@
       tile.tabIndex = 0; tile.setAttribute('role','button'); tile.setAttribute('aria-label','View ' + (item.dataset.title || 'gallery item'));
       if (item.dataset.type === 'video') {
         const vid = document.createElement('video');
-        vid.src = item.dataset.video || '';
+        vid.preload = 'auto';
+        vid.src = (item.dataset.video || '') + '#t=0.001';
         vid.muted = true; vid.playsInline = true;
         vid.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center;display:block;';
         const overlay = document.createElement('div');

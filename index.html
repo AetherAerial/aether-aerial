@@ -1596,18 +1596,24 @@
     .service-icon { width: 32px; height: 32px; margin-bottom: 18px; display: block; }
     /* [ABE-E1 end] */
 
-    /* [ABE-E3 start] faint blueprint grid behind the Equipment section */
-    .gear-row { position: relative; }
-    .gear-row::before {
+    /* [ABE-E3 start] faint blueprint grid behind the Equipment section (shows behind and around the gear cards) */
+    #execution { position: relative; }
+    #execution::before {
       content: '';
       position: absolute;
-      inset: 0;
+      left: 0; right: 0; bottom: 0;
+      height: 640px;
+      max-height: 100%;
       background-image:
-        linear-gradient(rgba(201,169,110,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,169,110,0.06) 1px, transparent 1px);
-      background-size: 24px 24px;
+        linear-gradient(rgba(201,169,110,0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,0.10) 1px, transparent 1px);
+      background-size: 40px 40px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 55%, #000 40%, transparent 85%);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 55%, #000 40%, transparent 85%);
       pointer-events: none;
+      z-index: 0;
     }
+    .gear-row, .gear-item { position: relative; z-index: 1; }
     /* [ABE-E3 end] */
 
     /* [ABE-E4 start] soften About section's top edge only (hero untouched) */
@@ -1623,18 +1629,52 @@
     }
     /* [ABE-E4 end] */
 
-    /* [ABE-E5 start] footer credentials row */
+    /* [ABE-E5 start] two-row footer layout + credentials row (4.5:1+ contrast) */
+    footer { flex-direction: column; align-items: stretch; gap: 22px; }
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+    .footer-row-bottom {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(154,181,212,0.1);
+    }
     .footer-credentials {
       font-size: 11px;
       letter-spacing: 0.08em;
-      color: rgba(154,181,212,0.45);
-      margin-top: 6px;
+      color: rgba(154,181,212,0.75);
+    }
+    .footer-copy { color: rgba(154,181,212,0.7); }
+    @media (max-width: 600px) {
+      .footer-row-top { flex-direction: column; justify-content: center; }
     }
     /* [ABE-E5 end] */
 
-    /* [ABE-E6 start] footer logo doubles as a back-to-top mark */
+    /* [ABE-E6 start] footer logo doubles as a back-to-top mark, plus a visible gold mark */
     .footer-logo.footer-back-to-top { text-decoration: none; transition: opacity 0.3s; }
     .footer-logo.footer-back-to-top:hover { opacity: 0.75; }
+    .footer-top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      transition: opacity 0.3s;
+      flex-shrink: 0;
+    }
+    .footer-top-link:hover { opacity: 0.75; }
+    .footer-top-link svg { flex-shrink: 0; }
     /* [ABE-E6 end] */
 
     /* [ABE-E7 start] brighten footer links to 4.5:1+ contrast */
@@ -2182,21 +2222,30 @@
 <!-- FOOTER -->
 </main>
 <footer>
-  <!-- [ABE-E6 start] footer logo doubles as a back-to-top mark -->
-  <a href="#" class="footer-logo footer-back-to-top" aria-label="Back to top">AETHER <span>AERIAL</span></a>
-  <!-- [ABE-E6 end] -->
-  <p class="footer-copy">© 2026 ValTec LLC. All rights reserved.</p>
-  <p class="footer-copy" style="font-size:12px; margin-top:6px;">VOB · Veteran Owned Business</p>
-  <!-- [ABE-E5 start] -->
-  <p class="footer-credentials">FAA Part 107 Certified · Airspace-Compliant Workflow · DJI Mavic 4 Pro</p>
+  <!-- [ABE-E5 start] two-row footer layout -->
+  <div class="footer-row footer-row-top">
+    <!-- [ABE-E6 start] footer logo doubles as a back-to-top mark -->
+    <a href="#" class="footer-logo footer-back-to-top" aria-label="Back to top">AETHER <span>AERIAL</span></a>
+    <!-- [ABE-E6 end] -->
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#execution">Execution</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <!-- [ABE-E6 start] visible back-to-top mark -->
+    <a href="#" class="footer-top-link" aria-label="Back to top">
+      <svg viewBox="0 0 16 16" width="12" height="12" style="fill:none;stroke:var(--gold);stroke-width:1.3" aria-hidden="true"><path d="M8 13V3"/><path d="M3.5 7.5L8 3l4.5 4.5"/></svg>
+      Back to Top
+    </a>
+    <!-- [ABE-E6 end] -->
+  </div>
+  <div class="footer-row footer-row-bottom">
+    <p class="footer-credentials">FAA Part 107 Certified · Airspace-Compliant Workflow · DJI Mavic 4 Pro</p>
+    <p class="footer-copy">© 2026 ValTec LLC. All rights reserved.</p>
+  </div>
   <!-- [ABE-E5 end] -->
-  <ul class="footer-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#execution">Execution</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
 </footer>
 
 <script>

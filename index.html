@@ -76,7 +76,7 @@
       --glow: rgba(74, 127, 193, 0.15);
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       background: var(--void);
@@ -1652,7 +1652,7 @@
       <div class="gear-item-overlay"></div>
       <div class="gear-name">DJI Mavic 4 Pro</div>
       <p class="gear-spec">
-        Triple-camera system · Hasselblad-tuned optics · 4/3" CMOS sensor · 6K video · 3-axis stabilized gimbal · 43-minute flight time
+        Triple-camera system · Hasselblad-tuned optics · 4/3" CMOS sensor · 6K video · 3-axis stabilized gimbal · 51-minute flight time
       </p>
     </div>
     <div class="gear-item reveal reveal-delay-1">
@@ -2127,10 +2127,12 @@
         const muteBtn = document.createElement('button');
         muteBtn.className = 'tile-mute-btn';
         muteBtn.innerHTML = ICON_MUTED;
+        muteBtn.setAttribute('aria-label', 'Unmute video');
         muteBtn.addEventListener('click', e => {
           e.stopPropagation();
           vid.muted = !vid.muted;
           muteBtn.innerHTML = vid.muted ? ICON_MUTED : ICON_UNMUTED;
+          muteBtn.setAttribute('aria-label', vid.muted ? 'Unmute video' : 'Mute video');
         });
         const overlay = document.createElement('div');
         overlay.className = 'work-grid-overlay';

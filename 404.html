@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — AETHER AERIAL</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#020308" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="Aether_Transparent_IconOnly.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --void: #020308;
+      --deep: #060a14;
+      --starlight: #ddeaf8;
+      --mist: #9ab5d4;
+      --gold: #c9a96e;
+      --gold-dim: #8a6f45;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: radial-gradient(ellipse at 50% 30%, var(--deep) 0%, var(--void) 70%);
+      color: var(--starlight);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .wrap {
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .glyph {
+      width: 86px;
+      height: 86px;
+      opacity: 0.9;
+    }
+    .glyph path, .glyph circle, .glyph line {
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .code {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(64px, 14vw, 108px);
+      letter-spacing: 0.08em;
+      color: var(--starlight);
+      line-height: 1;
+      text-shadow: 0 0 24px rgba(201,169,110,0.18);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(20px, 3.4vw, 28px);
+      color: var(--mist);
+      letter-spacing: 0.02em;
+    }
+
+    .tagline {
+      font-size: 12px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-shadow: 0 0 7px rgba(201,169,110,0.65), 0 0 17px rgba(201,169,110,0.3);
+    }
+
+    p.sub {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--mist);
+      letter-spacing: 0.01em;
+      line-height: 1.6;
+    }
+
+    a.home-link {
+      margin-top: 6px;
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 12px 28px;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+    a.home-link:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--void);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="5" />
+      <line x1="50" y1="50" x2="18" y2="22" />
+      <line x1="50" y1="50" x2="82" y2="22" />
+      <line x1="50" y1="50" x2="18" y2="78" />
+      <line x1="50" y1="50" x2="82" y2="78" />
+      <circle cx="18" cy="22" r="9" />
+      <circle cx="82" cy="22" r="9" />
+      <circle cx="18" cy="78" r="9" />
+      <circle cx="82" cy="78" r="9" />
+    </svg>
+    <div class="code">404</div>
+    <h1>This perspective doesn't exist.</h1>
+    <p class="tagline">Perspective. Elevated.</p>
+    <p class="sub">The page you're looking for has drifted out of frame.<br>Let's get you back on course.</p>
+    <a class="home-link" href="/">Return Home</a>
+  </div>
+</body>
+</html>

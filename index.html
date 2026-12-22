@@ -1705,6 +1705,49 @@
     /* [ABE-E12 start] headroom under the fixed nav when jumping to a section */
     .section, .contact-section { scroll-margin-top: 140px; }
     /* [ABE-E12 end] */
+
+    /* [ABE-E13 start] footer logo as a layered backdrop behind the wordmark */
+    .footer-row-brand {
+      position: relative;
+      justify-content: center;
+      min-height: 190px;
+      padding: 20px 0;
+      overflow: hidden;
+    }
+    .footer-row-brand .footer-logo { position: relative; z-index: 1; }
+    .footer-brand-mark {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      height: 160px;
+      width: auto;
+      max-width: none;
+      filter: brightness(0) invert(1);
+      opacity: 0.07;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .footer-row-top { justify-content: center; }
+    @media (max-width: 600px) {
+      .footer-row-brand { min-height: 130px; padding: 12px 0; }
+      .footer-brand-mark { height: 100px; }
+    }
+    /* [ABE-E13 end] */
+
+    /* [ABE-E14 start] auto-hide header: hides on scroll down, returns on scroll up */
+    nav {
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    nav.nav-hidden { transform: translateY(-100%); }
+    nav.nav-solid {
+      background: rgba(2,3,8,0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(154,181,212,0.1);
+    }
+    nav:focus-within { transform: none !important; }
+    /* [ABE-E14 end] */
   </style>
 </head>
 <body>
@@ -2223,10 +2266,15 @@
 </main>
 <footer>
   <!-- [ABE-E5 start] two-row footer layout -->
-  <div class="footer-row footer-row-top">
+  <!-- [ABE-E13 start] footer logo as a layered backdrop behind the wordmark -->
+  <div class="footer-row footer-row-brand">
+    <img class="footer-brand-mark" src="Aether_White.png" alt="" aria-hidden="true">
     <!-- [ABE-E6 start] footer logo doubles as a back-to-top mark -->
     <a href="#" class="footer-logo footer-back-to-top" aria-label="Back to top">AETHER <span>AERIAL</span></a>
     <!-- [ABE-E6 end] -->
+  </div>
+  <!-- [ABE-E13 end] -->
+  <div class="footer-row footer-row-top">
     <ul class="footer-links">
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
@@ -2904,6 +2952,44 @@
     navEl.classList.toggle('scrolled', past);
     navLogo.classList.toggle('shrunk', past);
   }, { passive: true });
+
+  /* [ABE-E14 start] auto-hide header: hides on scroll down, returns on scroll up */
+  (function () {
+    const nav = document.querySelector('nav');
+    const THRESHOLD = 8;
+    const TOP_ZONE = 80;
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function isBlocked() {
+      const d = document.getElementById('navDrawer');
+      const b = document.getElementById('bookingModal');
+      const l = document.getElementById('lbModal');
+      return (d && d.classList.contains('open')) ||
+             (b && b.classList.contains('open')) ||
+             (l && l.classList.contains('open'));
+    }
+
+    function update() {
+      ticking = false;
+      const y = window.scrollY;
+      nav.classList.toggle('nav-solid', y > TOP_ZONE);
+      if (y <= TOP_ZONE || isBlocked()) {
+        nav.classList.remove('nav-hidden');
+        lastY = y;
+        return;
+      }
+      const delta = y - lastY;
+      if (Math.abs(delta) < THRESHOLD) return;
+      nav.classList.toggle('nav-hidden', delta > 0);
+      lastY = y;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  })();
+  /* [ABE-E14 end] */
 
   // Mobile hamburger menu
   const hamburger = document.getElementById('navHamburger');

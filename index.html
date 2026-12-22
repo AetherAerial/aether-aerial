@@ -1491,6 +1491,180 @@
     @media (prefers-reduced-motion: reduce){
       *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
     }
+
+    /* ======================================================
+       ABE PREVIEW BATCH — each change is independently
+       removable by deleting its [ABE-xx start]..[ABE-xx end]
+       block(s). See PR notes for the full location list.
+       ====================================================== */
+
+    /* [ABE-A1 start] phone carousel: native scroll + snap (replaces JS paging on phones) */
+    @media (max-width: 600px) {
+      .browse-viewport {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .browse-viewport::-webkit-scrollbar { display: none; }
+      .browse-item { scroll-snap-align: center; }
+    }
+    /* [ABE-A1 end] */
+
+    /* [ABE-A2 start] phone carousel: ~85% width so next card peeks at the edge */
+    @media (max-width: 600px) {
+      .browse-item { width: 85vw !important; flex: 0 0 85vw; }
+    }
+    /* [ABE-A2 end] */
+
+    /* [ABE-A3 start] phone tap targets: minimum 44x44px (phones only, desktop untouched) */
+    @media (max-width: 600px) {
+      .lb-close {
+        min-width: 44px; min-height: 44px;
+        display: flex; align-items: center; justify-content: center;
+        padding: 0;
+      }
+      .lb-arrow, .browse-arrow { width: 44px; height: 44px; font-size: 20px; }
+      .tile-mute-btn { width: 44px; height: 44px; }
+      .nav-hamburger { width: 44px; height: 44px; padding: 13.5px 10px; }
+    }
+    /* [ABE-A3 end] */
+
+    /* [ABE-A4 start] equipment art: reveal on scroll-into-view for touch devices (no hover) */
+    @media (hover: none) {
+      .gear-item.in-view .gear-item-img { opacity: 1; }
+      .gear-item.in-view .gear-spec { opacity: 0.25; }
+    }
+    /* [ABE-A4 end] */
+
+    /* [ABE-A5 start] mobile menu: retune link stagger to ~60ms apart (overrides base rule) */
+    .nav-drawer.open .nav-drawer-links li:nth-child(1) { transition-delay: 0.05s; }
+    .nav-drawer.open .nav-drawer-links li:nth-child(2) { transition-delay: 0.11s; }
+    .nav-drawer.open .nav-drawer-links li:nth-child(3) { transition-delay: 0.17s; }
+    .nav-drawer.open .nav-drawer-links li:nth-child(4) { transition-delay: 0.23s; }
+    .nav-drawer.open .nav-drawer-links li:nth-child(5) { transition-delay: 0.29s; }
+    .nav-drawer.open .nav-drawer-links li:nth-child(6) { transition-delay: 0.35s; }
+    /* [ABE-A5 end] */
+
+    /* [ABE-B1 start] gallery popup counter ("3 / 12") */
+    .lb-counter {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--mist);
+      margin-bottom: 8px;
+    }
+    /* [ABE-B1 end] */
+
+    /* [ABE-B5 start] cross-fade between items (~250ms) */
+    .lb-media { transition: opacity 0.25s ease; }
+    /* [ABE-B5 end] */
+
+    /* [ABE-B6 start] "next group" link at the end of a group */
+    .lb-next-group {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold-dim);
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .lb-next-group:hover { color: var(--white); border-color: var(--gold); }
+    /* [ABE-B6 end] */
+
+    /* [ABE-B7 start] keyboard hint, fine-pointer devices only */
+    .lb-kbd-hint {
+      display: none;
+      text-align: center;
+      margin-top: 14px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(154,181,212,0.4);
+    }
+    @media (pointer: fine) {
+      .lb-kbd-hint { display: block; }
+    }
+    /* [ABE-B7 end] */
+
+    /* [ABE-E1 start] gold line-art icons on Services cards */
+    .service-icon { width: 32px; height: 32px; margin-bottom: 18px; display: block; }
+    /* [ABE-E1 end] */
+
+    /* [ABE-E3 start] faint blueprint grid behind the Equipment section */
+    .gear-row { position: relative; }
+    .gear-row::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    /* [ABE-E3 end] */
+
+    /* [ABE-E4 start] soften About section's top edge only (hero untouched) */
+    #about { position: relative; }
+    #about::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 100px;
+      background: linear-gradient(to bottom, var(--void) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* [ABE-E4 end] */
+
+    /* [ABE-E5 start] footer credentials row */
+    .footer-credentials {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(154,181,212,0.45);
+      margin-top: 6px;
+    }
+    /* [ABE-E5 end] */
+
+    /* [ABE-E6 start] footer logo doubles as a back-to-top mark */
+    .footer-logo.footer-back-to-top { text-decoration: none; transition: opacity 0.3s; }
+    .footer-logo.footer-back-to-top:hover { opacity: 0.75; }
+    /* [ABE-E6 end] */
+
+    /* [ABE-E7 start] brighten footer links to 4.5:1+ contrast */
+    .footer-links a { color: rgba(154,181,212,0.8); }
+    /* [ABE-E7 end] */
+
+    /* [ABE-E8 start] gold text selection + slim gold-tinted scrollbar */
+    ::selection { background: rgba(201,169,110,0.35); color: var(--white); }
+    html { scrollbar-width: thin; scrollbar-color: rgba(201,169,110,0.4) var(--void); }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--void); }
+    ::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.35); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(201,169,110,0.55); }
+    /* [ABE-E8 end] */
+
+    /* [ABE-E9 start] gold caret color on form fields */
+    .form-input, .form-select, .form-textarea { caret-color: var(--gold); }
+    /* [ABE-E9 end] */
+
+    /* [ABE-E10 start] native UI (scrollbars, form controls) matches dark theme */
+    :root { color-scheme: dark; }
+    /* [ABE-E10 end] */
+
+    /* [ABE-E11 start] balanced heading line-wraps (hero excluded) */
+    .section-heading, .service-title, .gear-name, .booking-modal-title { text-wrap: balance; }
+    /* [ABE-E11 end] */
+
+    /* [ABE-E12 start] headroom under the fixed nav when jumping to a section */
+    .section, .contact-section { scroll-margin-top: 140px; }
+    /* [ABE-E12 end] */
   </style>
 </head>
 <body>
@@ -1577,32 +1751,58 @@
   </div>
 </div>
 
+<!-- [ABE-E2 start] -->
+<div class="section-divider-accent">
+  <div class="sda-line left"></div>
+  <div class="sda-dot"></div>
+  <div class="sda-line right"></div>
+</div>
+<!-- [ABE-E2 end] -->
+
 <!-- SERVICES -->
 <div class="section" id="services">
   <p class="section-label reveal">Services</p>
   <h2 class="section-heading reveal reveal-delay-1">What <em>altitude</em> reveals</h2>
   <div class="services-grid">
     <div class="service-card reveal">
+      <!-- [ABE-E1 start] -->
+      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M4 10l9-4 9 4v12l-9 4-9-4z"/><path d="M4 10l9 4 9-4"/><path d="M13 14v12"/></svg>
+      <!-- [ABE-E1 end] -->
       <div class="service-title">Cinematic Aerial Video</div>
       <p class="service-desc">Sweeping establishing shots, dynamic flyovers, and story-driven aerial sequences delivered in 4K / 6K. Color graded to your project's visual language.</p>
     </div>
     <div class="service-card reveal reveal-delay-1">
+      <!-- [ABE-E1 start] -->
+      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><rect x="3" y="9" width="26" height="18" rx="2"/><path d="M10 9l2.5-4h7L22 9"/><circle cx="16" cy="18" r="6"/><circle cx="16" cy="18" r="2"/></svg>
+      <!-- [ABE-E1 end] -->
       <div class="service-title">Aerial Photography</div>
       <p class="service-desc">High-resolution stills for real estate, architecture, events, and marketing campaigns. Post-processed with precision to deliver print-ready assets.</p>
     </div>
     <div class="service-card reveal reveal-delay-2">
+      <!-- [ABE-E1 start] -->
+      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M5 13v6h4l8 6V7l-8 6z"/><path d="M22 12a6 6 0 010 8"/><path d="M26 9a11 11 0 010 14"/></svg>
+      <!-- [ABE-E1 end] -->
       <div class="service-title">Branded Content</div>
       <p class="service-desc">Visual storytelling for commercial brands, social media campaigns, and promotional reels — crafted with narrative intent and platform-specific optimization.</p>
     </div>
     <div class="service-card reveal">
+      <!-- [ABE-E1 start] -->
+      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M6 27V13l7-6 7 6v14"/><path d="M6 27h20"/><path d="M12 27v-7h4v7"/><path d="M19 15h2M19 19h2"/></svg>
+      <!-- [ABE-E1 end] -->
       <div class="service-title">Real Estate & Architecture</div>
       <p class="service-desc">Luxury property showcases, development reveals, and architectural documentation that commands attention in competitive markets.</p>
     </div>
     <div class="service-card reveal reveal-delay-1">
+      <!-- [ABE-E1 start] -->
+      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="1"/><path d="M4 12h24"/><path d="M10 3v6M22 3v6"/></svg>
+      <!-- [ABE-E1 end] -->
       <div class="service-title">Event Coverage</div>
       <p class="service-desc">Live events, venue reveals, and special occasions captured from perspectives that ground-based cameras simply cannot reach.</p>
     </div>
     <div class="service-card reveal reveal-delay-2">
+      <!-- [ABE-E1 start] -->
+      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/></svg>
+      <!-- [ABE-E1 end] -->
       <div class="service-title">Mapping & Inspection</div>
       <p class="service-desc">High-altitude orthographic mapping, infrastructure inspection, and site documentation for construction, engineering, and municipal clients.</p>
     </div>
@@ -1700,6 +1900,14 @@
     </div>
   </div>
 </div>
+
+<!-- [ABE-E2 start] -->
+<div class="section-divider-accent">
+  <div class="sda-line left"></div>
+  <div class="sda-dot"></div>
+  <div class="sda-line right"></div>
+</div>
+<!-- [ABE-E2 end] -->
 
 <!-- GALLERY -->
 <div class="section" id="gallery">
@@ -1815,10 +2023,19 @@
       <button class="lb-arrow lb-next" id="lbNext" aria-label="Next">›</button>
     </div>
     <div class="lb-caption">
+      <!-- [ABE-B1 start] -->
+      <p class="lb-counter" id="lbCounter"></p>
+      <!-- [ABE-B1 end] -->
       <p class="lb-cat" id="lbCat"></p>
       <p class="lb-title" id="lbTitle"></p>
+      <!-- [ABE-B6 start] -->
+      <a href="#" class="lb-next-group" id="lbNextGroup" style="display:none;"></a>
+      <!-- [ABE-B6 end] -->
     </div>
     <div class="lb-filmstrip" id="lbFilmstrip"></div>
+    <!-- [ABE-B7 start] -->
+    <p class="lb-kbd-hint" aria-hidden="true">Esc to close · ← → to navigate</p>
+    <!-- [ABE-B7 end] -->
   </div>
 </div>
 
@@ -1965,9 +2182,14 @@
 <!-- FOOTER -->
 </main>
 <footer>
-  <div class="footer-logo">AETHER <span>AERIAL</span></div>
+  <!-- [ABE-E6 start] footer logo doubles as a back-to-top mark -->
+  <a href="#" class="footer-logo footer-back-to-top" aria-label="Back to top">AETHER <span>AERIAL</span></a>
+  <!-- [ABE-E6 end] -->
   <p class="footer-copy">© 2026 ValTec LLC. All rights reserved.</p>
   <p class="footer-copy" style="font-size:12px; margin-top:6px;">VOB · Veteran Owned Business</p>
+  <!-- [ABE-E5 start] -->
+  <p class="footer-credentials">FAA Part 107 Certified · Airspace-Compliant Workflow · DJI Mavic 4 Pro</p>
+  <!-- [ABE-E5 end] -->
   <ul class="footer-links">
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
@@ -2065,6 +2287,16 @@
 
   reveals.forEach(r => obs.observe(r));
 
+  /* [ABE-A4 start] equipment art: reveal on scroll-into-view for touch devices */
+  const gearItems = document.querySelectorAll('.gear-item');
+  if (gearItems.length) {
+    const gearObs = new IntersectionObserver(entries => {
+      entries.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting));
+    }, { threshold: 0.5 });
+    gearItems.forEach(g => gearObs.observe(g));
+  }
+  /* [ABE-A4 end] */
+
   // ── SELECTED WORK ──
   const filterBtns      = document.querySelectorAll('.filter-btn');
   const galleryItems    = document.querySelectorAll('.gallery-item');
@@ -2092,6 +2324,12 @@
   function escH(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
+
+  /* [ABE-B8 start] slug helper for shareable gallery links */
+  function slugify(s) {
+    return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+  /* [ABE-B8 end] */
 
   const ICON_MUTED   = '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M9 3.5L5.5 6H2.5C2.22 6 2 6.22 2 6.5v3c0 .28.22.5.5.5H5.5L9 12.5V3.5z"/><line x1="11.5" y1="5.5" x2="15.5" y2="10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="15.5" y1="5.5" x2="11.5" y2="10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   const ICON_UNMUTED = '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M9 3.5L5.5 6H2.5C2.22 6 2 6.22 2 6.5v3c0 .28.22.5.5.5H5.5L9 12.5V3.5z"/><path d="M11.5 5.5a3.5 3.5 0 010 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M13.5 3.5a6 6 0 010 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
@@ -2258,6 +2496,15 @@
     const vw   = browseViewport.clientWidth;
     const itemW = (vw - gap * (browseIPS - 1)) / browseIPS;
 
+    /* [ABE-A1 start] native-scroll phone carousel: skip JS sizing/paging, let CSS scroll-snap handle it */
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      browseTrack.style.transition = 'none';
+      browseTrack.style.transform = 'none';
+      updateBrowseUI();
+      return;
+    }
+    /* [ABE-A1 end] */
+
     browseTrack.querySelectorAll('.browse-item').forEach(el => {
       el.style.width = itemW + 'px';
     });
@@ -2316,6 +2563,16 @@
 
   // Browse arrow clicks
   function browseStep(dir) {
+    /* [ABE-A1 start] native-scroll phone carousel: arrows scroll the viewport directly */
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      const items = browseTrack.querySelectorAll('.browse-item');
+      if (items.length) {
+        const w = items[0].getBoundingClientRect().width;
+        browseViewport.scrollBy({ left: dir * (w + 4), behavior: 'smooth' });
+      }
+      return;
+    }
+    /* [ABE-A1 end] */
     const total = Math.ceil(activeItems.length / browseIPS);
     browseSlide = (browseSlide + dir + total) % total;
     applyBrowseLayout(true);
@@ -2328,9 +2585,25 @@
   let swipeX = 0;
   browseViewport.addEventListener('touchstart', e => { swipeX = e.changedTouches[0].clientX; }, { passive: true });
   browseViewport.addEventListener('touchend', e => {
+    /* [ABE-A1 start] native-scroll phone carousel: native scroll+snap already handles the swipe */
+    if (window.matchMedia('(max-width: 600px)').matches) return;
+    /* [ABE-A1 end] */
     const dx = e.changedTouches[0].clientX - swipeX;
     if (Math.abs(dx) >= 40) browseStep(dx < 0 ? 1 : -1);
   }, { passive: true });
+
+  /* [ABE-A1 start] keep the counter/progress bar in sync during native scroll on phones */
+  browseViewport.addEventListener('scroll', () => {
+    if (!window.matchMedia('(max-width: 600px)').matches) return;
+    const items = browseTrack.querySelectorAll('.browse-item');
+    if (!items.length) return;
+    const w = items[0].getBoundingClientRect().width + 4;
+    const idx = Math.max(0, Math.min(Math.round(browseViewport.scrollLeft / w), items.length - 1));
+    browseCounter.textContent = (idx + 1) + ' of ' + activeItems.length;
+    const pct = items.length <= 1 ? 100 : (idx / (items.length - 1)) * 100;
+    browseProgressFill.style.width = pct + '%';
+  }, { passive: true });
+  /* [ABE-A1 end] */
 
   // Recalculate on resize
   window.addEventListener('resize', () => applyBrowseLayout(false), { passive: true });
@@ -2348,11 +2621,14 @@
   const lbPrev      = document.getElementById('lbPrev');
   const lbNext      = document.getElementById('lbNext');
   const lbFilmstrip = document.getElementById('lbFilmstrip');
+  const lbMedia      = document.getElementById('lbMedia');
+  const lbCounter    = document.getElementById('lbCounter');
+  const lbNextGroup  = document.getElementById('lbNextGroup');
 
   let lbItems = [];
   let lbIndex = 0;
 
-  function openLightbox(clickedItem) {
+  function openLightbox(clickedItem, fromHash) {
     const group = clickedItem.dataset.group;
     if (group) {
       lbItems = [...galleryItems].filter(i =>
@@ -2370,6 +2646,18 @@
     updateLbViewer();
     lbModal.classList.add('open');
     document.body.style.overflow = 'hidden';
+
+    /* [ABE-A6 start] Back button / shareable link: push history state with #gallery=<slug> */
+    const slug = slugify(group || clickedItem.dataset.title || '');
+    if (slug) {
+      const hash = '#gallery=' + slug;
+      if (fromHash) {
+        history.replaceState({ lightbox: true, slug }, '', hash);
+      } else if (location.hash !== hash) {
+        history.pushState({ lightbox: true, slug }, '', hash);
+      }
+    }
+    /* [ABE-A6 end] */
   }
 
   function renderFilmstrip() {
@@ -2411,7 +2699,51 @@
     if (active) active.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
   }
 
+  /* [ABE-B6 start] "next group" link: ordered groups + lookup helpers */
+  function allGroups() {
+    const seen = new Set(); const order = [];
+    galleryItems.forEach(i => { const g = i.dataset.group; if (g && !seen.has(g)) { seen.add(g); order.push(g); } });
+    return order;
+  }
+  function firstItemOfGroup(g) {
+    return [...galleryItems].find(i => i.dataset.group === g && (i.querySelector('img') || i.dataset.type === 'video'));
+  }
+  function updateNextGroupLink() {
+    if (!lbNextGroup) return;
+    const item = lbItems[lbIndex];
+    const group = item && item.dataset.group;
+    if (!group || lbIndex !== lbItems.length - 1) { lbNextGroup.style.display = 'none'; return; }
+    const groups = allGroups();
+    const gi = groups.indexOf(group);
+    if (gi === -1 || groups.length < 2) { lbNextGroup.style.display = 'none'; return; }
+    const nextGroup = groups[(gi + 1) % groups.length];
+    const nextItem = firstItemOfGroup(nextGroup);
+    if (!nextItem) { lbNextGroup.style.display = 'none'; return; }
+    lbNextGroup.textContent = 'Next: ' + (nextItem.dataset.title || nextGroup) + ' →';
+    lbNextGroup.style.display = 'inline-block';
+    lbNextGroup.onclick = e => { e.preventDefault(); openLightbox(nextItem); };
+  }
+  /* [ABE-B6 end] */
+
+  /* [ABE-B4 start] preload the next item's media when the popup opens/advances */
+  function preloadNext() {
+    if (lbItems.length < 2) return;
+    const next = lbItems[(lbIndex + 1) % lbItems.length];
+    if (next.dataset.type === 'video') {
+      const v = document.createElement('video');
+      v.preload = 'metadata';
+      v.src = (next.dataset.video || '') + '#t=0.001';
+    } else {
+      const img = next.querySelector('img');
+      if (img) { const pre = new Image(); pre.src = img.src; }
+    }
+  }
+  /* [ABE-B4 end] */
+
   function updateLbViewer() {
+    /* [ABE-B5 start] cross-fade between items (~250ms) */
+    lbMedia.style.opacity = '0';
+    /* [ABE-B5 end] */
     const item = lbItems[lbIndex];
     lbCat.textContent   = item.dataset.cat   || '';
     lbTitle.textContent = item.dataset.title || '';
@@ -2427,16 +2759,35 @@
       lbImg.style.display = 'block';
     }
     updateFilmstripActive();
+    /* [ABE-B1 start] gallery popup counter ("3 / 12") */
+    if (lbCounter) lbCounter.textContent = lbItems.length > 1 ? (lbIndex + 1) + ' / ' + lbItems.length : '';
+    /* [ABE-B1 end] */
+    /* [ABE-B6 start] */
+    updateNextGroupLink();
+    /* [ABE-B6 end] */
+    /* [ABE-B4 start] */
+    preloadNext();
+    /* [ABE-B4 end] */
+    /* [ABE-B5 start] */
+    requestAnimationFrame(() => { lbMedia.style.opacity = '1'; });
+    /* [ABE-B5 end] */
   }
 
-  function closeLightbox() {
+  function closeLightbox(fromPopState) {
     lbModal.classList.remove('open');
     document.body.style.overflow = '';
     lbVideo.pause(); lbVideo.src = ''; lbVideo.style.display = 'none';
     lbImg.style.display = 'block';
+    /* [ABE-A6 start] clean up the pushed history entry when closed by anything other than Back */
+    if (!fromPopState && history.state && history.state.lightbox) {
+      history.back();
+    }
+    /* [ABE-A6 end] */
   }
 
-  lbClose.addEventListener('click', closeLightbox);
+  /* [ABE-A6 start] avoid passing the click Event as closeLightbox's fromPopState arg */
+  lbClose.addEventListener('click', () => closeLightbox());
+  /* [ABE-A6 end] */
   lbModal.addEventListener('click', e => { if (e.target === lbModal) closeLightbox(); });
   lbNext.addEventListener('click', e => {
     e.stopPropagation();
@@ -2454,6 +2805,47 @@
     if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % lbItems.length; updateLbViewer(); }
     if (e.key === 'ArrowLeft')  { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; updateLbViewer(); }
   });
+
+  /* [ABE-A6 start] Back button closes the open gallery popup */
+  window.addEventListener('popstate', () => {
+    if (lbModal.classList.contains('open')) closeLightbox(true);
+  });
+  /* [ABE-A6 end] */
+
+  /* [ABE-B8 start] open the popup directly when the URL has #gallery=<slug> */
+  function openFromHash() {
+    const m = location.hash.match(/^#gallery=(.+)$/);
+    if (!m) return;
+    const slug = decodeURIComponent(m[1]);
+    const match = [...galleryItems].find(i => slugify(i.dataset.group || i.dataset.title || '') === slug);
+    if (match) openLightbox(match, true);
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  /* [ABE-B8 end] */
+
+  /* [ABE-A7+B2 start] swipe gestures in the gallery popup: left/right = prev/next, down (>80px) = close */
+  (function () {
+    let sx = 0, sy = 0, tracking = false;
+    lbMedia.addEventListener('touchstart', e => {
+      sx = e.changedTouches[0].clientX;
+      sy = e.changedTouches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    lbMedia.addEventListener('touchend', e => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dy) > 80 && Math.abs(dy) > Math.abs(dx)) {
+        closeLightbox();
+      } else if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) && lbItems.length > 1) {
+        lbIndex = dx < 0 ? (lbIndex + 1) % lbItems.length : (lbIndex - 1 + lbItems.length) % lbItems.length;
+        updateLbViewer();
+      }
+    }, { passive: true });
+  })();
+  /* [ABE-A7+B2 end] */
 
   // Nav scroll state
   const navEl   = document.querySelector('nav');

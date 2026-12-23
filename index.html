@@ -1748,6 +1748,72 @@
     }
     nav:focus-within { transform: none !important; }
     /* [ABE-E14 end] */
+
+    /* [ABE-S1 start] About + Services unified scene with centered spire backdrop */
+    .abe-s1-scene {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .abe-s1-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .abe-s1-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+    .abe-s1-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(2,3,8,0.75) 0%, transparent 30%, transparent 70%, rgba(2,3,8,0.75) 100%),
+        linear-gradient(to bottom, #020308 0%, transparent 12%),
+        linear-gradient(to top, #020308 0%, transparent 12%);
+    }
+    .abe-s1-grid { position: relative; z-index: 1; }
+    .abe-s1-about-body .section-body { text-align: left; margin-left: 0; }
+
+    /* Phone/tablet: stacked, spire faded behind the top of About only */
+    .abe-s1-bg { bottom: auto; height: 640px; }
+    .abe-s1-bg img { object-position: 50% 0%; }
+    .abe-s1-bg::after {
+      background:
+        linear-gradient(to right, rgba(2,3,8,0.75), rgba(2,3,8,0.75)),
+        linear-gradient(to bottom, #020308 0%, transparent 12%),
+        linear-gradient(to top, #020308 0%, transparent 25%);
+    }
+
+    @media (min-width: 1024px) {
+      .abe-s1-bg { inset: 0; height: auto; }
+      .abe-s1-bg img { object-position: center center; }
+      .abe-s1-bg::after {
+        background:
+          linear-gradient(to right, rgba(2,3,8,0.75) 0%, transparent 30%, transparent 70%, rgba(2,3,8,0.75) 100%),
+          linear-gradient(to bottom, #020308 0%, transparent 12%),
+          linear-gradient(to top, #020308 0%, transparent 12%);
+      }
+      .abe-s1-grid {
+        display: grid;
+        grid-template-columns: 1fr minmax(22%, 26%) 1fr;
+        align-items: start;
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 100px 60px;
+      }
+      .abe-s1-about { grid-column: 1; padding: 0; max-width: none; margin: 0; }
+      .abe-s1-services { grid-column: 3; padding: 0; max-width: none; margin: 0; }
+      .abe-s1-services .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .abe-s1-mid-divider { display: none; }
+    }
+    /* [ABE-S1 end] */
   </style>
 </head>
 <body>
@@ -1819,78 +1885,87 @@
   <div class="divider-line"></div>
 </div>
 
-<div class="section" id="about">
-  <div class="two-col">
-    <div class="reveal">
-      <p class="section-label">About AETHER AERIAL</p>
-      <h2 class="section-heading">Vision <em>elevated</em> beyond the horizon</h2>
+<!-- [ABE-S1 start] About + Services unified scene with centered spire backdrop -->
+<div class="abe-s1-scene">
+  <div class="abe-s1-bg" aria-hidden="true">
+    <!-- NOTE: about_services_backdrop.webp does not exist in the repo yet; path follows the project's
+         existing convention for not-yet-uploaded assets (see gear/faa-compliance.jpg). Upload the
+         image at this path once available. -->
+    <img src="about_services_backdrop.webp" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="abe-s1-grid">
+    <div class="section abe-s1-about" id="about">
+      <div class="reveal">
+        <p class="section-label">About AETHER AERIAL</p>
+        <h2 class="section-heading">Vision <em>elevated</em> beyond the horizon</h2>
+      </div>
+      <div class="reveal reveal-delay-1 abe-s1-about-body">
+        <p class="section-body">What exists on the ground is transformed from above.</p>
+        <p class="section-body"><span style="color:var(--gold);">Aether Aerial</span> is a veteran-owned, FAA Part 107 certified studio creating cinematic aerial film for luxury real estate and commercial properties across Fairfield County and the tri-state area. Every property is shot from the angle that reframes its scale, its setting and its story. Edited. Color-graded. <span style="color:var(--gold);">Perspective. Elevated.</span></p>
+        <p class="section-body"><span style="color:var(--gold);">Aether</span> doesn't follow the standard. We set it.</p>
+        <p class="section-body"><em>Precision in every flight. Intention in every frame.</em></p>
+      </div>
     </div>
-    <div class="reveal reveal-delay-1">
-      <p class="section-body">What exists on the ground is transformed from above.</p>
-      <p class="section-body"><span style="color:var(--gold);">Aether Aerial</span> is a veteran-owned, FAA Part 107 certified studio creating cinematic aerial film for luxury real estate and commercial properties across Fairfield County and the tri-state area. Every property is shot from the angle that reframes its scale, its setting and its story. Edited. Color-graded. <span style="color:var(--gold);">Perspective. Elevated.</span></p>
-      <p class="section-body"><span style="color:var(--gold);">Aether</span> doesn't follow the standard. We set it.</p>
-      <p class="section-body"><em>Precision in every flight. Intention in every frame.</em></p>
+
+    <!-- [ABE-E2 start] -->
+    <div class="section-divider-accent abe-s1-mid-divider">
+      <div class="sda-line left"></div>
+      <div class="sda-dot"></div>
+      <div class="sda-line right"></div>
+    </div>
+    <!-- [ABE-E2 end] -->
+
+    <div class="section abe-s1-services" id="services">
+      <p class="section-label reveal">Services</p>
+      <h2 class="section-heading reveal reveal-delay-1">What <em>altitude</em> reveals</h2>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <!-- [ABE-E1 start] -->
+          <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M4 10l9-4 9 4v12l-9 4-9-4z"/><path d="M4 10l9 4 9-4"/><path d="M13 14v12"/></svg>
+          <!-- [ABE-E1 end] -->
+          <div class="service-title">Cinematic Aerial Video</div>
+          <p class="service-desc">Sweeping establishing shots, dynamic flyovers, and story-driven aerial sequences delivered in 4K / 6K. Color graded to your project's visual language.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <!-- [ABE-E1 start] -->
+          <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><rect x="3" y="9" width="26" height="18" rx="2"/><path d="M10 9l2.5-4h7L22 9"/><circle cx="16" cy="18" r="6"/><circle cx="16" cy="18" r="2"/></svg>
+          <!-- [ABE-E1 end] -->
+          <div class="service-title">Aerial Photography</div>
+          <p class="service-desc">High-resolution stills for real estate, architecture, events, and marketing campaigns. Post-processed with precision to deliver print-ready assets.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <!-- [ABE-E1 start] -->
+          <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M5 13v6h4l8 6V7l-8 6z"/><path d="M22 12a6 6 0 010 8"/><path d="M26 9a11 11 0 010 14"/></svg>
+          <!-- [ABE-E1 end] -->
+          <div class="service-title">Branded Content</div>
+          <p class="service-desc">Visual storytelling for commercial brands, social media campaigns, and promotional reels — crafted with narrative intent and platform-specific optimization.</p>
+        </div>
+        <div class="service-card reveal">
+          <!-- [ABE-E1 start] -->
+          <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M6 27V13l7-6 7 6v14"/><path d="M6 27h20"/><path d="M12 27v-7h4v7"/><path d="M19 15h2M19 19h2"/></svg>
+          <!-- [ABE-E1 end] -->
+          <div class="service-title">Real Estate & Architecture</div>
+          <p class="service-desc">Luxury property showcases, development reveals, and architectural documentation that commands attention in competitive markets.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <!-- [ABE-E1 start] -->
+          <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="1"/><path d="M4 12h24"/><path d="M10 3v6M22 3v6"/></svg>
+          <!-- [ABE-E1 end] -->
+          <div class="service-title">Event Coverage</div>
+          <p class="service-desc">Live events, venue reveals, and special occasions captured from perspectives that ground-based cameras simply cannot reach.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <!-- [ABE-E1 start] -->
+          <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/></svg>
+          <!-- [ABE-E1 end] -->
+          <div class="service-title">Mapping & Inspection</div>
+          <p class="service-desc">High-altitude orthographic mapping, infrastructure inspection, and site documentation for construction, engineering, and municipal clients.</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>
-
-<!-- [ABE-E2 start] -->
-<div class="section-divider-accent">
-  <div class="sda-line left"></div>
-  <div class="sda-dot"></div>
-  <div class="sda-line right"></div>
-</div>
-<!-- [ABE-E2 end] -->
-
-<!-- SERVICES -->
-<div class="section" id="services">
-  <p class="section-label reveal">Services</p>
-  <h2 class="section-heading reveal reveal-delay-1">What <em>altitude</em> reveals</h2>
-  <div class="services-grid">
-    <div class="service-card reveal">
-      <!-- [ABE-E1 start] -->
-      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M4 10l9-4 9 4v12l-9 4-9-4z"/><path d="M4 10l9 4 9-4"/><path d="M13 14v12"/></svg>
-      <!-- [ABE-E1 end] -->
-      <div class="service-title">Cinematic Aerial Video</div>
-      <p class="service-desc">Sweeping establishing shots, dynamic flyovers, and story-driven aerial sequences delivered in 4K / 6K. Color graded to your project's visual language.</p>
-    </div>
-    <div class="service-card reveal reveal-delay-1">
-      <!-- [ABE-E1 start] -->
-      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><rect x="3" y="9" width="26" height="18" rx="2"/><path d="M10 9l2.5-4h7L22 9"/><circle cx="16" cy="18" r="6"/><circle cx="16" cy="18" r="2"/></svg>
-      <!-- [ABE-E1 end] -->
-      <div class="service-title">Aerial Photography</div>
-      <p class="service-desc">High-resolution stills for real estate, architecture, events, and marketing campaigns. Post-processed with precision to deliver print-ready assets.</p>
-    </div>
-    <div class="service-card reveal reveal-delay-2">
-      <!-- [ABE-E1 start] -->
-      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M5 13v6h4l8 6V7l-8 6z"/><path d="M22 12a6 6 0 010 8"/><path d="M26 9a11 11 0 010 14"/></svg>
-      <!-- [ABE-E1 end] -->
-      <div class="service-title">Branded Content</div>
-      <p class="service-desc">Visual storytelling for commercial brands, social media campaigns, and promotional reels — crafted with narrative intent and platform-specific optimization.</p>
-    </div>
-    <div class="service-card reveal">
-      <!-- [ABE-E1 start] -->
-      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M6 27V13l7-6 7 6v14"/><path d="M6 27h20"/><path d="M12 27v-7h4v7"/><path d="M19 15h2M19 19h2"/></svg>
-      <!-- [ABE-E1 end] -->
-      <div class="service-title">Real Estate & Architecture</div>
-      <p class="service-desc">Luxury property showcases, development reveals, and architectural documentation that commands attention in competitive markets.</p>
-    </div>
-    <div class="service-card reveal reveal-delay-1">
-      <!-- [ABE-E1 start] -->
-      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="1"/><path d="M4 12h24"/><path d="M10 3v6M22 3v6"/></svg>
-      <!-- [ABE-E1 end] -->
-      <div class="service-title">Event Coverage</div>
-      <p class="service-desc">Live events, venue reveals, and special occasions captured from perspectives that ground-based cameras simply cannot reach.</p>
-    </div>
-    <div class="service-card reveal reveal-delay-2">
-      <!-- [ABE-E1 start] -->
-      <svg class="service-icon" viewBox="0 0 32 32" style="fill:none;stroke:var(--gold);stroke-width:1" aria-hidden="true"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/></svg>
-      <!-- [ABE-E1 end] -->
-      <div class="service-title">Mapping & Inspection</div>
-      <p class="service-desc">High-altitude orthographic mapping, infrastructure inspection, and site documentation for construction, engineering, and municipal clients.</p>
-    </div>
-  </div>
-</div>
+<!-- [ABE-S1 end] -->
 
 <!-- STATS -->
 <div class="stats-band">

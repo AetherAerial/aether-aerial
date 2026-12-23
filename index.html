@@ -1871,6 +1871,25 @@
       }
     }
     /* [ABE-S2 end] */
+
+    /* [ABE-H1 start] header nav + Book a Flight buttons: more legible, same style */
+    .nav-links a {
+      font-size: clamp(13px, 0.6vw, 17px);
+      color: var(--starlight);
+      letter-spacing: 0.22em;
+    }
+    .nav-links li:not(:last-child)::after {
+      height: clamp(15px, 0.7vw, 18px);
+    }
+    .nav-cta,
+    .float-cta,
+    .nav-drawer-cta a {
+      font-size: clamp(13px, 0.65vw, 17px);
+      padding: 12px 28px;
+      border: 1px solid var(--gold);
+      background: rgba(201,169,110,0.12);
+    }
+    /* [ABE-H1 end] */
   </style>
 </head>
 <body>

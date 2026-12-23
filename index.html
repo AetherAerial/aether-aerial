@@ -1814,6 +1814,21 @@
       .abe-s1-mid-divider { display: none; }
     }
     /* [ABE-S1 end] */
+
+    /* [ABE-S2 start] Contact section background swapped to contact_miami_wide.webp */
+    .contact-section {
+      background-image:
+        linear-gradient(rgba(2,3,8,0.78), rgba(2,3,8,0.78)),
+        url('contact_miami_wide.webp');
+      background-size: cover;
+      background-position: center 30%;
+    }
+    @media (max-width: 768px) {
+      .contact-section {
+        background-position: 55% 30%;
+      }
+    }
+    /* [ABE-S2 end] */
   </style>
 </head>
 <body>
@@ -1888,9 +1903,6 @@
 <!-- [ABE-S1 start] About + Services unified scene with centered spire backdrop -->
 <div class="abe-s1-scene">
   <div class="abe-s1-bg" aria-hidden="true">
-    <!-- NOTE: about_services_backdrop.webp does not exist in the repo yet; path follows the project's
-         existing convention for not-yet-uploaded assets (see gear/faa-compliance.jpg). Upload the
-         image at this path once available. -->
     <img src="about_services_backdrop.webp" alt="" loading="lazy" decoding="async">
   </div>
   <div class="abe-s1-grid">

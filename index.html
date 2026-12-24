@@ -1532,8 +1532,15 @@
 
     /* [ABE-A4 start] equipment art: reveal on scroll-into-view for touch devices (no hover) */
     @media (hover: none) {
-      .gear-item.in-view .gear-item-img { opacity: 1; }
-      .gear-item.in-view .gear-spec { opacity: 0.25; }
+      .gear-item-overlay {
+        background: linear-gradient(to top,
+          rgba(2,3,8,0.9) 0%,
+          rgba(2,3,8,0.6) 50%,
+          transparent 85%
+        );
+      }
+      .gear-item.in-view .gear-item-img { opacity: 0.35; }
+      .gear-item.in-view .gear-spec { opacity: 1; }
     }
     /* [ABE-A4 end] */
 

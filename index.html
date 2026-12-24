@@ -1908,6 +1908,121 @@
     }
     /* [ABE-S1 end] */
 
+    /* [ABE-W1 start] wide-screen proportional scaling for Execution, Gallery,
+       Footer + VOB banner, and Contact - mirrors the ABE-S1 approach used for
+       About + Services. f is defined once on :root since these sections are
+       siblings with no closer shared ancestor. */
+    @media (min-width: 1921px) {
+      :root { --f: min(100vw / 1920px, 1.5); }
+
+      /* EXECUTION (process steps + equipment/gear row) */
+      #execution {
+        max-width: none;
+        padding-left: 13%;
+        padding-right: 13%;
+        padding-top: calc(100px * var(--f));
+        padding-bottom: calc(100px * var(--f));
+      }
+      #execution .section-label { font-size: calc(12px * var(--f)); }
+      #execution .section-heading { font-size: calc(48px * var(--f)); }
+      #execution .step-title { font-size: calc(28px * var(--f)); }
+      #execution .step-desc {
+        font-size: calc(16px * var(--f));
+        max-width: calc(480px * var(--f));
+      }
+      #execution .gear-row { gap: calc(24px * var(--f)); }
+      #execution .gear-item { padding: calc(32px * var(--f)); }
+      #execution .gear-name { font-size: calc(22px * var(--f)); }
+      #execution .gear-spec { font-size: calc(13px * var(--f)); }
+
+      /* GALLERY: the work-grid/tiles already use fr-unit columns and
+         aspect-ratio, so widening the container alone widens them
+         proportionally and keeps the 3-column layout - no extra rule needed.
+         The lightbox/popup (.lb-*) is untouched. */
+      #gallery {
+        max-width: none;
+        padding-left: 13%;
+        padding-right: 13%;
+        padding-top: calc(100px * var(--f));
+        padding-bottom: calc(100px * var(--f));
+      }
+      #gallery .section-label { font-size: calc(12px * var(--f)); }
+      #gallery .section-heading { font-size: calc(48px * var(--f)); }
+      #gallery .gallery-filters { gap: calc(12px * var(--f)); }
+      #gallery .filter-btn {
+        font-size: calc(12px * var(--f));
+        padding: calc(10px * var(--f)) calc(20px * var(--f));
+      }
+
+      /* VOB BANNER + FOOTER */
+      .vob-banner {
+        padding-left: 13%;
+        padding-right: 13%;
+        padding-top: calc(30px * var(--f));
+        padding-bottom: calc(30px * var(--f));
+      }
+      .vob-banner-text { font-size: calc(12px * var(--f)); }
+
+      footer {
+        padding-left: 13%;
+        padding-right: 13%;
+        padding-top: calc(40px * var(--f));
+        padding-bottom: calc(40px * var(--f));
+      }
+      .footer-logo { font-size: calc(26px * var(--f)); }
+      .footer-links { gap: calc(28px * var(--f)); }
+      .footer-links a { font-size: calc(12px * var(--f)); }
+      .footer-copy { font-size: calc(12px * var(--f)); }
+      .footer-credentials { font-size: calc(11px * var(--f)); }
+      .footer-top-link { font-size: calc(11px * var(--f)); }
+      /* Scale only the [ABE-E13] layered-logo's size; its opacity, centering
+         transform and filter (its "logic") are left exactly as E13 set them. */
+      .footer-row-brand {
+        min-height: calc(190px * var(--f));
+        padding-top: calc(20px * var(--f));
+        padding-bottom: calc(20px * var(--f));
+      }
+      .footer-brand-mark { height: calc(160px * var(--f)); }
+
+      /* CONTACT */
+      .contact-section {
+        padding-top: calc(140px * var(--f));
+        padding-bottom: calc(140px * var(--f));
+        /* Caps the backdrop photo at a 2600px-wide centered zone on ultrawide
+           screens, fading the excess at the edges, WITHOUT touching any of
+           [ABE-S2]'s own background-image/size/position values. Below 2600px
+           wide the stops fall outside the element box and the mask is a no-op
+           (fully opaque), so this has zero effect until the screen actually
+           exceeds 2600px. */
+        mask-image: linear-gradient(to right,
+          transparent 0,
+          #000 calc(50% - 1300px),
+          #000 calc(50% + 1300px),
+          transparent 100%
+        );
+        -webkit-mask-image: linear-gradient(to right,
+          transparent 0,
+          #000 calc(50% - 1300px),
+          #000 calc(50% + 1300px),
+          transparent 100%
+        );
+      }
+      .contact-title { font-size: calc(72px * var(--f)); }
+      .form-label { font-size: calc(12px * var(--f)); }
+      .form-input, .form-select, .form-textarea {
+        font-size: calc(16px * var(--f));
+        padding-top: calc(14px * var(--f));
+        padding-bottom: calc(14px * var(--f));
+        padding-left: calc(18px * var(--f));
+      }
+      .form-input, .form-textarea { padding-right: calc(18px * var(--f)); }
+      .form-select {
+        padding-right: calc(44px * var(--f));
+        background-position: right calc(18px * var(--f)) center;
+      }
+    }
+    /* [ABE-W1 end] */
+
     /* [ABE-S2 start] Contact section background swapped to contact_miami_wide.webp */
     .contact-section {
       background-image:

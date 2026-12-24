@@ -1787,14 +1787,15 @@
     }
 
     @media (min-width: 1024px) {
-      /* Backdrop: capped at 1920px, centered; H tracks the image's own rendered height
-         (natural ratio 1882/3344 = 0.5628) so the horizon glow stays put proportionally. */
+      /* Backdrop: capped at 2600px (source is 3344px wide), centered; H tracks the image's
+         own rendered height (natural ratio 1882/3344 = 0.5628) so the horizon glow stays
+         put proportionally. */
       .abe-s1-bg {
         position: absolute;
         top: 0; left: 50%;
         transform: translateX(-50%);
-        width: min(100vw, 1920px);
-        height: min(56.28vw, 1080px);
+        width: min(100vw, 2600px);
+        height: min(56.28vw, 1463px);
         z-index: 0;
         pointer-events: none;
       }
@@ -1823,8 +1824,8 @@
 
       /* About: heading left, overview right, spire's center clear between them */
       .abe-s1-about {
-        height: min(38.8vw, 745px);
-        padding: min(10.4vw, 200px) 60px 0;
+        height: min(38.8vw, 1009px);
+        padding: min(10.4vw, 270px) 60px 0;
         max-width: 1300px;
         margin: 0 auto;
         display: flex;

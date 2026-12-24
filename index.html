@@ -1812,16 +1812,13 @@
         mask-composite: intersect;
       }
       .abe-s1-bg::after {
-        background:
-          linear-gradient(to right, rgba(2,3,8,0.6) 0%, transparent 30%, transparent 70%, rgba(2,3,8,0.6) 100%),
-          linear-gradient(to bottom,
-            #020308 0%,
-            rgba(2,3,8,0.12) 8%,
-            rgba(2,3,8,0.15) 38%,
-            rgba(2,3,8,0.7) 64%,
-            #020308 80%,
-            #020308 100%
-          );
+        background: linear-gradient(to bottom,
+          rgb(2,3,8) 0%,
+          rgba(2,3,8,0.12) 8%,
+          rgba(2,3,8,0.10) 70%,
+          rgba(2,3,8,0.7) 82%,
+          rgb(2,3,8) 100%
+        );
       }
 
       /* About: heading left, overview right, spire's center clear between them */
@@ -1887,7 +1884,8 @@
       font-size: clamp(13px, 0.65vw, 17px);
       padding: 12px 28px;
       border: 1px solid var(--gold);
-      background: rgba(201,169,110,0.12);
+      background: rgba(201,169,110,0.22);
+      color: #e6c98a;
     }
     /* [ABE-H1 end] */
   </style>

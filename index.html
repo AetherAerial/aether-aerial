@@ -2094,15 +2094,21 @@
         margin: calc(21.6px * var(--f)) 0;
       }
     }
-    /* single line on wide screens: box width/position stay at the column's own
-       width, text-align:right pins the line's right edge to the column's right
-       edge, and the nowrap line's extra width overflows (ink only, no layout
-       change) to the left into the open sky - it can never extend past the
-       column's right edge because the box itself never moves or resizes */
+    /* single line on wide screens, centered on the column: text-align cannot
+       center overflowing nowrap content (verified - it still renders flush at
+       the start edge), so the box is sized to its own content (width:max-content)
+       and centered on the column's horizontal midpoint via the standard
+       relative+transform technique; this only shifts the box horizontally, so
+       the vertical margins/flow position of the paragraphs around it (and their
+       own positions) are unaffected */
     @media (min-width: 1440px) {
       .abe-s1-about-body .section-body.abe-s1-pull-quote {
         white-space: nowrap;
-        text-align: right;
+        width: max-content;
+        max-width: none;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
       }
     }
     /* [ABE-C1 end] */

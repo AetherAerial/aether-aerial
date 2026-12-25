@@ -1072,7 +1072,8 @@
       font-size: 20px;
       color: var(--mist);
       margin-bottom: 52px;
-      font-family: 'Cinzel', serif;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
       font-weight: 400;
     }
 
@@ -1181,6 +1182,39 @@
     }
 
     .form-submit:hover { background: #e0ba7e; transform: translateY(-2px); }
+
+    .form-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .form-chip {
+      background: var(--nebula);
+      border: 1px solid rgba(139,164,200,0.15);
+      color: var(--starlight);
+      padding: 12px 20px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+      border-radius: 0;
+    }
+
+    .form-chip:hover { border-color: rgba(201,169,110,0.5); }
+
+    .form-chip[aria-pressed="true"] {
+      background: var(--gold);
+      color: var(--void);
+      border-color: var(--gold);
+    }
+
+    .form-chip:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
 
     @media (max-width: 600px) {
       .form-grid { grid-template-columns: 1fr; }
@@ -2112,6 +2146,18 @@
       }
     }
     /* [ABE-C1 end] */
+
+    /* Contact form content refresh: "By inquiry" label + chip-style service picker */
+    .contact-section .section-label { margin-bottom: 16px; }
+
+    @media (min-width: 1921px) {
+      .contact-section .section-label { font-size: calc(12px * var(--f)); }
+      .contact-sub { font-size: calc(20px * var(--f)); }
+      .form-chip {
+        font-size: calc(12px * var(--f));
+        padding: calc(12px * var(--f)) calc(20px * var(--f));
+      }
+    }
   </style>
 </head>
 <body>
@@ -2496,43 +2542,26 @@
           <input class="form-input" type="text" id="bm-name" name="name" required placeholder="Your name" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="bm-company">Company</label>
-          <input class="form-input" type="text" id="bm-company" name="company" placeholder="Company name" />
-        </div>
-        <div class="form-group">
           <label class="form-label" for="bm-email">Email *</label>
           <input class="form-input" type="email" id="bm-email" name="email" required placeholder="your@email.com" />
         </div>
-        <div class="form-group">
-          <label class="form-label" for="bm-phone">Phone</label>
-          <input class="form-input" type="tel" id="bm-phone" name="phone" placeholder="+1 (000) 000-0000" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="bm-location">Project Location</label>
-          <input class="form-input" type="text" id="bm-location" name="location" placeholder="City, State" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="bm-timeline">Timeline</label>
-          <input class="form-input" type="text" id="bm-timeline" name="timeline" placeholder="e.g. Q3 2026, ASAP, Flexible" />
+        <div class="form-group full">
+          <label class="form-label" id="bm-service-label">The nature of the work</label>
+          <div class="form-chips" role="group" aria-labelledby="bm-service-label">
+            <button type="button" class="form-chip" data-value="Real estate" aria-pressed="false">Real estate</button>
+            <button type="button" class="form-chip" data-value="Cinematic film" aria-pressed="false">Cinematic film</button>
+            <button type="button" class="form-chip" data-value="Branded" aria-pressed="false">Branded</button>
+            <button type="button" class="form-chip" data-value="Events" aria-pressed="false">Events</button>
+            <button type="button" class="form-chip" data-value="Mapping" aria-pressed="false">Mapping</button>
+          </div>
+          <input type="hidden" id="bm-service" name="service" value="" />
         </div>
         <div class="form-group full">
-          <label class="form-label" for="bm-service">Type of Service *</label>
-          <select class="form-select" id="bm-service" name="service" required>
-            <option value="" disabled selected>Select a Service</option>
-            <option value="Real Estate &amp; Architecture">Real Estate &amp; Architecture</option>
-            <option value="Aerial Photography &amp; Video">Aerial Photography &amp; Video</option>
-            <option value="Branded Content">Branded Content</option>
-            <option value="Event Coverage">Event Coverage</option>
-            <option value="Mapping &amp; Inspection">Mapping &amp; Inspection</option>
-            <option value="Custom / Other Project">Custom / Other Project</option>
-          </select>
+          <label class="form-label" for="bm-message">The project *</label>
+          <textarea class="form-textarea" id="bm-message" name="message" required rows="5" placeholder="Tell us where and when you would like to elevate your perspective."></textarea>
         </div>
         <div class="form-group full">
-          <label class="form-label" for="bm-message">Message *</label>
-          <textarea class="form-textarea" id="bm-message" name="message" required rows="5" placeholder="Tell us about your project..."></textarea>
-        </div>
-        <div class="form-group full">
-          <button type="submit" class="form-submit">Submit Inquiry</button>
+          <button type="submit" class="form-submit">Request a flight</button>
         </div>
       </div>
     </form>
@@ -2548,8 +2577,9 @@
 
 <!-- CONTACT -->
 <section class="contact-section" id="contact">
+  <p class="section-label reveal">By inquiry</p>
   <h2 class="contact-title reveal">Let's build<br/>something <em>Aerial</em></h2>
-  <p class="contact-sub reveal reveal-delay-1">Ready for imagery that changes how your audience sees the world?</p>
+  <p class="contact-sub reveal reveal-delay-1">What deserves to be seen from above?</p>
   <form class="contact-form reveal reveal-delay-2" method="POST" action="https://formspree.io/f/xbdbbybd">
     <input type="hidden" name="subject" value="New request: {{ name }} – {{ service }}">
     <div class="form-grid">
@@ -2559,48 +2589,29 @@
         <input class="form-input" type="text" id="cf-name" name="name" required placeholder="Your name" />
       </div>
       <div class="form-group">
-        <label class="form-label" for="cf-company">Company</label>
-        <input class="form-input" type="text" id="cf-company" name="company" placeholder="Company name" />
-      </div>
-
-      <div class="form-group">
         <label class="form-label" for="cf-email">Email *</label>
         <input class="form-input" type="email" id="cf-email" name="email" required placeholder="your@email.com" />
       </div>
-      <div class="form-group">
-        <label class="form-label" for="cf-phone">Phone</label>
-        <input class="form-input" type="tel" id="cf-phone" name="phone" placeholder="+1 (000) 000-0000" />
-      </div>
 
-      <div class="form-group">
-        <label class="form-label" for="cf-location">Project Location</label>
-        <input class="form-input" type="text" id="cf-location" name="location" placeholder="City, State" />
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="cf-timeline">Timeline</label>
-        <input class="form-input" type="text" id="cf-timeline" name="timeline" placeholder="e.g. Q3 2026, ASAP, Flexible" />
+      <div class="form-group full">
+        <label class="form-label" id="cf-service-label">The nature of the work</label>
+        <div class="form-chips" role="group" aria-labelledby="cf-service-label">
+          <button type="button" class="form-chip" data-value="Real estate" aria-pressed="false">Real estate</button>
+          <button type="button" class="form-chip" data-value="Cinematic film" aria-pressed="false">Cinematic film</button>
+          <button type="button" class="form-chip" data-value="Branded" aria-pressed="false">Branded</button>
+          <button type="button" class="form-chip" data-value="Events" aria-pressed="false">Events</button>
+          <button type="button" class="form-chip" data-value="Mapping" aria-pressed="false">Mapping</button>
+        </div>
+        <input type="hidden" id="cf-service" name="service" value="" />
       </div>
 
       <div class="form-group full">
-        <label class="form-label" for="cf-service">Type of Service *</label>
-        <select class="form-select" id="cf-service" name="service" required>
-          <option value="" disabled selected>Select a Service</option>
-          <option value="Real Estate &amp; Architecture">Real Estate &amp; Architecture</option>
-          <option value="Aerial Photography &amp; Video">Aerial Photography &amp; Video</option>
-          <option value="Branded Content">Branded Content</option>
-          <option value="Event Coverage">Event Coverage</option>
-          <option value="Mapping &amp; Inspection">Mapping &amp; Inspection</option>
-          <option value="Custom / Other Project">Custom / Other Project</option>
-        </select>
+        <label class="form-label" for="cf-message">The project *</label>
+        <textarea class="form-textarea" id="cf-message" name="message" required rows="5" placeholder="Tell us where and when you would like to elevate your perspective."></textarea>
       </div>
 
       <div class="form-group full">
-        <label class="form-label" for="cf-message">Message *</label>
-        <textarea class="form-textarea" id="cf-message" name="message" required rows="5" placeholder="Tell us about your project..."></textarea>
-      </div>
-
-      <div class="form-group full">
-        <button type="submit" class="form-submit">Submit Inquiry</button>
+        <button type="submit" class="form-submit">Request a flight</button>
       </div>
 
     </div>
@@ -3443,6 +3454,25 @@
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && bookingModal.classList.contains('open')) closeBookingModal();
+  });
+
+  // Form chips: multi-select toggles that write a comma-joined value into
+  // the existing hidden "service" input, kept in sync with aria-pressed.
+  document.querySelectorAll('.form-chips').forEach(group => {
+    const hidden = group.parentElement.querySelector('input[type="hidden"][name="service"]');
+    const chips = [...group.querySelectorAll('.form-chip')];
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const nowPressed = chip.getAttribute('aria-pressed') !== 'true';
+        chip.setAttribute('aria-pressed', String(nowPressed));
+        if (hidden) {
+          hidden.value = chips
+            .filter(c => c.getAttribute('aria-pressed') === 'true')
+            .map(c => c.dataset.value)
+            .join(', ');
+        }
+      });
+    });
   });
 </script>
 </body>

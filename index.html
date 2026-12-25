@@ -1170,12 +1170,12 @@
 
     .form-submit {
       font-family: 'Raleway', sans-serif;
-      font-size: 14px;
+      font-size: 13px;
       letter-spacing: 0.3em;
       text-transform: uppercase;
       background: var(--gold);
       color: var(--void);
-      padding: calc(16px * 14 / 12) calc(36px * 14 / 12);
+      padding: calc(16px * 13 / 12) calc(36px * 13 / 12);
       border: none;
       cursor: none;
       transition: background 0.3s, transform 0.2s;
@@ -1231,6 +1231,17 @@
     @media (max-width: 600px) {
       .form-grid { grid-template-columns: 1fr; }
       .form-group.full { grid-column: 1; }
+    }
+
+    /* Narrow phones: "Request a flight" needs less horizontal room to stay on
+       one line. Only padding-left/right and letter-spacing are reduced here;
+       font-size, vertical padding and everything above 400px are untouched. */
+    @media (max-width: 400px) {
+      .form-submit {
+        padding-left: 16px;
+        padding-right: 16px;
+        letter-spacing: 0.14em;
+      }
     }
 
     /* VOB BANNER */
@@ -2173,8 +2184,8 @@
       }
       .form-chips { gap: calc(10px * var(--f)); }
       .form-submit {
-        font-size: calc(14px * var(--f));
-        padding: calc(16px * 14 / 12 * var(--f)) calc(36px * 14 / 12 * var(--f));
+        font-size: calc(13px * var(--f));
+        padding: calc(16px * 13 / 12 * var(--f)) calc(36px * 13 / 12 * var(--f));
       }
     }
   </style>

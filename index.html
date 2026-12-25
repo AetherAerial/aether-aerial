@@ -1170,12 +1170,12 @@
 
     .form-submit {
       font-family: 'Raleway', sans-serif;
-      font-size: 12px;
+      font-size: 14px;
       letter-spacing: 0.3em;
       text-transform: uppercase;
       background: var(--gold);
       color: var(--void);
-      padding: 16px 36px;
+      padding: calc(16px * 14 / 12) calc(36px * 14 / 12);
       border: none;
       cursor: none;
       transition: background 0.3s, transform 0.2s;
@@ -2172,6 +2172,10 @@
         height: calc(40px * var(--f));
       }
       .form-chips { gap: calc(10px * var(--f)); }
+      .form-submit {
+        font-size: calc(14px * var(--f));
+        padding: calc(16px * 14 / 12 * var(--f)) calc(36px * 14 / 12 * var(--f));
+      }
     }
   </style>
 </head>
@@ -2661,7 +2665,7 @@
   </div>
   <!-- [ABE-E13 end] -->
   <div class="footer-row footer-row-bottom">
-    <p class="footer-credentials">FAA Part 107 Certified · Airspace-Compliant Workflow · DJI Mavic 4 Pro</p>
+    <p class="footer-credentials">FAA Part 107 Certified · Airspace-Compliant Workflow · Serving Connecticut & the Tristate Area</p>
     <p class="footer-copy">© 2026 ValTec LLC. All rights reserved.</p>
     <!-- [ABE-W2 start] -->
     <a href="#" class="footer-back-to-top-btn" aria-label="Back to top">

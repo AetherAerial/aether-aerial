@@ -1116,6 +1116,8 @@
       color: var(--mist);
     }
 
+    .form-label-center { text-align: center; }
+
     .form-input,
     .form-select,
     .form-textarea {
@@ -1186,6 +1188,7 @@
     .form-chips {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
     }
 
@@ -1194,6 +1197,12 @@
       border: 1px solid rgba(139,164,200,0.15);
       color: var(--starlight);
       padding: 12px 20px;
+      width: 162px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       font-family: 'Raleway', sans-serif;
       font-size: 12px;
       letter-spacing: 0.15em;
@@ -1203,7 +1212,10 @@
       border-radius: 0;
     }
 
-    .form-chip:hover { border-color: rgba(201,169,110,0.5); }
+    .form-chip:hover {
+      border-color: var(--gold);
+      background: rgba(201,169,110,0.1);
+    }
 
     .form-chip[aria-pressed="true"] {
       background: var(--gold);
@@ -2156,7 +2168,10 @@
       .form-chip {
         font-size: calc(12px * var(--f));
         padding: calc(12px * var(--f)) calc(20px * var(--f));
+        width: calc(162px * var(--f));
+        height: calc(40px * var(--f));
       }
+      .form-chips { gap: calc(10px * var(--f)); }
     }
   </style>
 </head>
@@ -2546,7 +2561,7 @@
           <input class="form-input" type="email" id="bm-email" name="email" required placeholder="your@email.com" />
         </div>
         <div class="form-group full">
-          <label class="form-label" id="bm-service-label">The nature of the work</label>
+          <label class="form-label form-label-center" id="bm-service-label">The nature of the work</label>
           <div class="form-chips" role="group" aria-labelledby="bm-service-label">
             <button type="button" class="form-chip" data-value="Real estate" aria-pressed="false">Real estate</button>
             <button type="button" class="form-chip" data-value="Cinematic film" aria-pressed="false">Cinematic film</button>
@@ -2557,7 +2572,7 @@
           <input type="hidden" id="bm-service" name="service" value="" />
         </div>
         <div class="form-group full">
-          <label class="form-label" for="bm-message">The project *</label>
+          <label class="form-label form-label-center" for="bm-message">The project *</label>
           <textarea class="form-textarea" id="bm-message" name="message" required rows="5" placeholder="Tell us where and when you would like to elevate your perspective."></textarea>
         </div>
         <div class="form-group full">
@@ -2594,7 +2609,7 @@
       </div>
 
       <div class="form-group full">
-        <label class="form-label" id="cf-service-label">The nature of the work</label>
+        <label class="form-label form-label-center" id="cf-service-label">The nature of the work</label>
         <div class="form-chips" role="group" aria-labelledby="cf-service-label">
           <button type="button" class="form-chip" data-value="Real estate" aria-pressed="false">Real estate</button>
           <button type="button" class="form-chip" data-value="Cinematic film" aria-pressed="false">Cinematic film</button>
@@ -2606,7 +2621,7 @@
       </div>
 
       <div class="form-group full">
-        <label class="form-label" for="cf-message">The project *</label>
+        <label class="form-label form-label-center" for="cf-message">The project *</label>
         <textarea class="form-textarea" id="cf-message" name="message" required rows="5" placeholder="Tell us where and when you would like to elevate your perspective."></textarea>
       </div>
 

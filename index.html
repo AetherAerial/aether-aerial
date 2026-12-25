@@ -2094,6 +2094,17 @@
         margin: calc(21.6px * var(--f)) 0;
       }
     }
+    /* single line on wide screens: box width/position stay at the column's own
+       width, text-align:right pins the line's right edge to the column's right
+       edge, and the nowrap line's extra width overflows (ink only, no layout
+       change) to the left into the open sky - it can never extend past the
+       column's right edge because the box itself never moves or resizes */
+    @media (min-width: 1440px) {
+      .abe-s1-about-body .section-body.abe-s1-pull-quote {
+        white-space: nowrap;
+        text-align: right;
+      }
+    }
     /* [ABE-C1 end] */
   </style>
 </head>

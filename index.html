@@ -628,6 +628,8 @@
       border-color: var(--gold);
     }
 
+    .gallery-subheading { margin-bottom: 20px; }
+
     /* WORK HIGHLIGHT GRID */
     .work-grid {
       display: grid;
@@ -2442,6 +2444,9 @@
     <button class="filter-btn" data-filter="events">Events</button>
   </div>
 
+  <!-- Sub-heading for the active Real Estate group (hidden on All / other tabs) -->
+  <p class="section-label gallery-subheading" id="gallerySubheading" style="display:none;"></p>
+
   <!-- HIGHLIGHT GRID -->
   <div class="work-grid reveal" id="workGrid"></div>
 
@@ -2467,45 +2472,86 @@
 
     <!-- ── REAL ESTATE ──────────────────────────────────────────── -->
 
-    <!-- GROUP: Modern Construction Reveal (re-1, re-2, re-3, video) -->
-    <div class="gallery-item" data-category="real-estate" data-group="Modern Construction Reveal" data-title="Modern Construction Reveal" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-1.jpg" alt="Modern Construction Reveal" />
+    <!-- GROUP: Winter Reach (promo video + re-1…re-10, re-12…re-27 — 26 stills) -->
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate" data-type="video" data-video="https://media.aetheraerial.com/promo/mavic4-promo.mp4">
     </div>
-    <div class="gallery-item" data-category="real-estate" data-group="Modern Construction Reveal" data-title="Modern Construction Reveal" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-2.jpg" alt="Modern Construction Reveal" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-1.jpg" alt="Winter Reach" />
     </div>
-    <div class="gallery-item" data-category="real-estate" data-group="Modern Construction Reveal" data-title="Modern Construction Reveal" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-3.jpg" alt="Modern Construction Reveal" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-2.jpg" alt="Winter Reach" />
     </div>
-    <div class="gallery-item" data-category="real-estate" data-group="Modern Construction Reveal" data-title="Modern Construction Reveal" data-cat="Real Estate" data-type="video" data-video="https://media.aetheraerial.com/promo/mavic4-promo.mp4">
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-3.jpg" alt="Winter Reach" />
     </div>
-
-    <!-- GROUP: Architectural Detail Series (re-5 … re-10) -->
-    <div class="gallery-item" data-category="real-estate" data-group="Architectural Detail Series" data-title="Architectural Detail Series" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-5.jpg" alt="Architectural Detail Series" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-4.jpg" alt="Winter Reach" />
     </div>
-    <div class="gallery-item" data-category="real-estate" data-group="Architectural Detail Series" data-title="Architectural Detail Series" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-6.jpg" alt="Architectural Detail Series" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-5.jpg" alt="Winter Reach" />
     </div>
-    <div class="gallery-item" data-category="real-estate" data-group="Architectural Detail Series" data-title="Architectural Detail Series" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-7.jpg" alt="Architectural Detail Series" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-6.jpg" alt="Winter Reach" />
     </div>
-    <div class="gallery-item" data-category="real-estate" data-group="Architectural Detail Series" data-title="Architectural Detail Series" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-8.jpg" alt="Architectural Detail Series" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-7.jpg" alt="Winter Reach" />
     </div>
-    <div class="gallery-item" data-category="real-estate" data-group="Architectural Detail Series" data-title="Architectural Detail Series" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-9.jpg" alt="Architectural Detail Series" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-8.jpg" alt="Winter Reach" />
     </div>
-    <div class="gallery-item" data-category="real-estate" data-group="Architectural Detail Series" data-title="Architectural Detail Series" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-10.jpg" alt="Architectural Detail Series" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-9.jpg" alt="Winter Reach" />
     </div>
-
-    <!-- GROUP: Winter Estate Skyline (re-4, re-11) -->
-    <div class="gallery-item" data-category="real-estate" data-group="Winter Estate Skyline" data-title="Winter Estate Skyline" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-4.jpg" alt="Winter Estate Skyline" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-10.jpg" alt="Winter Reach" />
     </div>
-    <div class="gallery-item" data-category="real-estate" data-group="Winter Estate Skyline" data-title="Winter Estate Skyline" data-cat="Real Estate">
-      <img src="https://media.aetheraerial.com/gallery/re-11.jpg" alt="Winter Estate Skyline" />
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-12.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-13.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-14.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-15.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-16.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-17.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-18.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-19.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-20.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-21.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-22.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-23.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-24.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-25.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-26.jpg" alt="Winter Reach" />
+    </div>
+    <div class="gallery-item" data-category="real-estate" data-group="Winter Reach" data-title="Winter Reach" data-cat="Real Estate">
+      <img src="https://media.aetheraerial.com/gallery/re-27.jpg" alt="Winter Reach" />
     </div>
 
     <!-- ── CINEMATIC ─────────────────────────────────────────────── -->
@@ -2516,6 +2562,17 @@
 
     <!-- GROUP: Sanctuary -->
     <div class="gallery-item" data-category="cinematic" data-group="Sanctuary" data-title="Sanctuary" data-cat="Cinematic" data-type="video" data-video="https://media.aetheraerial.com/cinematic/st-marys-church-final.mp4">
+    </div>
+
+    <!-- Standalone cinematic stills: no group, no title — overlay shows category only -->
+    <div class="gallery-item" data-category="cinematic" data-cat="Cinematic">
+      <img src="https://media.aetheraerial.com/gallery/re-11.jpg" alt="Aerial view" />
+    </div>
+    <div class="gallery-item" data-category="cinematic" data-cat="Cinematic">
+      <img src="https://media.aetheraerial.com/gallery/cin-1.jpg" alt="Aerial view" />
+    </div>
+    <div class="gallery-item" data-category="cinematic" data-cat="Cinematic">
+      <img src="https://media.aetheraerial.com/gallery/cin-2.jpg" alt="Aerial view" />
     </div>
 
     <!-- ── BRANDED / EVENTS (placeholder — images TBD) ─────── -->
@@ -2790,6 +2847,7 @@
   const filterBtns      = document.querySelectorAll('.filter-btn');
   const galleryItems    = document.querySelectorAll('.gallery-item');
   const workGrid        = document.getElementById('workGrid');
+  const gallerySubheading = document.getElementById('gallerySubheading');
   const browseViewport  = document.getElementById('browseViewport');
   const browseTrack     = document.getElementById('browseTrack');
   const browsePrevBtn   = document.getElementById('browsePrev');
@@ -3023,8 +3081,32 @@
     browseProgressFill.style.width = pct + '%';
   }
 
+  // Small sub-heading for the Real Estate tab, naming its one active group.
+  // Hidden on All and every other tab.
+  function updateGallerySubheading() {
+    if (!gallerySubheading) return;
+    if (currentFilter !== 'real-estate') {
+      gallerySubheading.style.display = 'none';
+      gallerySubheading.textContent = '';
+      return;
+    }
+    const groups = [...new Set(
+      [...galleryItems]
+        .filter(i => i.dataset.category === 'real-estate' && i.dataset.group)
+        .map(i => i.dataset.group)
+    )];
+    if (groups.length === 1) {
+      gallerySubheading.textContent = groups[0];
+      gallerySubheading.style.display = '';
+    } else {
+      gallerySubheading.style.display = 'none';
+      gallerySubheading.textContent = '';
+    }
+  }
+
   function refreshWork() {
     buildActiveItems();
+    updateGallerySubheading();
     renderGrid();
     browseSlide = 0;
     renderBrowseItems();

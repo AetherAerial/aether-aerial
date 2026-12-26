@@ -820,6 +820,22 @@
       z-index: 2;
     }
     .lb-close:hover { color: var(--gold); }
+    .lb-fullscreen-btn {
+      position: absolute;
+      top: 20px; right: 64px;
+      width: 34px; height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      cursor: none;
+      padding: 0;
+      transition: background 0.3s, color 0.3s;
+      z-index: 2;
+    }
+    .lb-fullscreen-btn:hover { background: var(--gold); color: var(--void); }
     .lb-viewer { display: flex; align-items: center; }
     .lb-media {
       flex: 1;
@@ -910,6 +926,52 @@
       background: rgba(2,3,8,0.4);
       pointer-events: none;
       color: rgba(201,169,110,0.8);
+    }
+
+    /* Full-screen mode: requesting fullscreen on .lb-inner (not just the media)
+       keeps the arrows and close/fullscreen buttons inside the fullscreen
+       element's own subtree, so the browser keeps rendering them. */
+    .lb-inner:fullscreen,
+    .lb-inner:-webkit-full-screen {
+      max-width: none;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-inner:fullscreen .lb-viewer,
+    .lb-inner:-webkit-full-screen .lb-viewer {
+      width: 100%;
+      height: 100%;
+    }
+    .lb-inner:fullscreen .lb-media,
+    .lb-inner:-webkit-full-screen .lb-media {
+      height: 100%;
+      background: #000;
+    }
+    .lb-inner:fullscreen .lb-media img,
+    .lb-inner:fullscreen .lb-media video,
+    .lb-inner:-webkit-full-screen .lb-media img,
+    .lb-inner:-webkit-full-screen .lb-media video {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100vh;
+      object-fit: contain;
+    }
+    .lb-inner:fullscreen .lb-caption,
+    .lb-inner:fullscreen .lb-filmstrip,
+    .lb-inner:fullscreen .lb-kbd-hint,
+    .lb-inner:-webkit-full-screen .lb-caption,
+    .lb-inner:-webkit-full-screen .lb-filmstrip,
+    .lb-inner:-webkit-full-screen .lb-kbd-hint {
+      display: none;
     }
 
     @media (max-width: 900px) {
@@ -2593,6 +2655,14 @@
 <div class="lb-modal" id="lbModal" role="dialog" aria-modal="true" aria-label="Gallery viewer">
   <div class="lb-inner">
     <button class="lb-close" id="lbClose" aria-label="Close viewer">✕</button>
+    <button class="lb-fullscreen-btn" id="lbFullscreen" aria-label="Enter full screen">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1 5V1h4" />
+        <path d="M11 1h4v4" />
+        <path d="M15 11v4h-4" />
+        <path d="M5 15H1v-4" />
+      </svg>
+    </button>
     <div class="lb-viewer">
       <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous">‹</button>
       <div class="lb-media" id="lbMedia">
@@ -3198,6 +3268,8 @@
   const lbMedia      = document.getElementById('lbMedia');
   const lbCounter    = document.getElementById('lbCounter');
   const lbNextGroup  = document.getElementById('lbNextGroup');
+  const lbFullscreen = document.getElementById('lbFullscreen');
+  const lbInner      = document.querySelector('.lb-inner');
 
   let lbItems = [];
   let lbIndex = 0;
@@ -3352,6 +3424,11 @@
     document.body.style.overflow = '';
     lbVideo.pause(); lbVideo.src = ''; lbVideo.style.display = 'none';
     lbImg.style.display = 'block';
+    const fsElement = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsElement === lbInner) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
     /* [ABE-A6 start] clean up the pushed history entry when closed by anything other than Back */
     if (!fromPopState && history.state && history.state.lightbox) {
       history.back();
@@ -3362,6 +3439,35 @@
   /* [ABE-A6 start] avoid passing the click Event as closeLightbox's fromPopState arg */
   lbClose.addEventListener('click', () => closeLightbox());
   /* [ABE-A6 end] */
+
+  // Full-screen toggle: requests fullscreen on .lb-inner (not just the media)
+  // so the arrows and close button stay in the fullscreen element's own
+  // subtree and keep rendering. Esc exits via the browser's own default.
+  if (lbFullscreen) {
+    const fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    if (!fsSupported) {
+      lbFullscreen.style.display = 'none';
+    } else {
+      const getFsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+      lbFullscreen.addEventListener('click', () => {
+        if (!getFsElement()) {
+          if (lbInner.requestFullscreen) lbInner.requestFullscreen().catch(() => {});
+          else if (lbInner.webkitRequestFullscreen) lbInner.webkitRequestFullscreen();
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      });
+      const updateFullscreenBtn = () => {
+        const active = getFsElement() === lbInner;
+        lbFullscreen.setAttribute('aria-label', active ? 'Exit full screen' : 'Enter full screen');
+      };
+      document.addEventListener('fullscreenchange', updateFullscreenBtn);
+      document.addEventListener('webkitfullscreenchange', updateFullscreenBtn);
+    }
+  }
+
   lbModal.addEventListener('click', e => { if (e.target === lbModal) closeLightbox(); });
   lbNext.addEventListener('click', e => {
     e.stopPropagation();

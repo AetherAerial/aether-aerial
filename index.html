@@ -820,9 +820,20 @@
       z-index: 2;
     }
     .lb-close:hover { color: var(--gold); }
+    .lb-viewer { display: flex; align-items: center; }
+    .lb-media {
+      position: relative;
+      flex: 1;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 160px;
+    }
     .lb-fullscreen-btn {
       position: absolute;
-      top: 20px; right: 64px;
+      right: 14px; bottom: 14px;
       width: 34px; height: 34px;
       display: flex;
       align-items: center;
@@ -836,16 +847,8 @@
       z-index: 2;
     }
     .lb-fullscreen-btn:hover { background: var(--gold); color: var(--void); }
-    .lb-viewer { display: flex; align-items: center; }
-    .lb-media {
-      flex: 1;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      min-height: 160px;
-    }
+    /* Videos: sit above the native control bar + scrubber so nothing overlaps */
+    .lb-media.is-video .lb-fullscreen-btn { bottom: 56px; }
     .lb-media img {
       width: 100%;
       height: auto;
@@ -2655,19 +2658,19 @@
 <div class="lb-modal" id="lbModal" role="dialog" aria-modal="true" aria-label="Gallery viewer">
   <div class="lb-inner">
     <button class="lb-close" id="lbClose" aria-label="Close viewer">✕</button>
-    <button class="lb-fullscreen-btn" id="lbFullscreen" aria-label="Enter full screen">
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M1 5V1h4" />
-        <path d="M11 1h4v4" />
-        <path d="M15 11v4h-4" />
-        <path d="M5 15H1v-4" />
-      </svg>
-    </button>
     <div class="lb-viewer">
       <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous">‹</button>
       <div class="lb-media" id="lbMedia">
         <img id="lbImg" src="" alt="" />
-        <video id="lbVideo" controls playsinline src=""></video>
+        <video id="lbVideo" controls controlslist="nofullscreen" disablePictureInPicture playsinline src=""></video>
+        <button class="lb-fullscreen-btn" id="lbFullscreen" aria-label="Enter full screen">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 5V1h4" />
+            <path d="M11 1h4v4" />
+            <path d="M15 11v4h-4" />
+            <path d="M5 15H1v-4" />
+          </svg>
+        </button>
       </div>
       <button class="lb-arrow lb-next" id="lbNext" aria-label="Next">›</button>
     </div>
@@ -3393,6 +3396,7 @@
     const item = lbItems[lbIndex];
     lbCat.textContent   = item.dataset.cat   || '';
     lbTitle.textContent = item.dataset.title || '';
+    lbMedia.classList.toggle('is-video', item.dataset.type === 'video');
     if (item.dataset.type === 'video') {
       lbImg.style.display   = 'none';
       lbVideo.style.display = 'block';
